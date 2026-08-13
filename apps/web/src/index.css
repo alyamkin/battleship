@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+@theme {
+  --color-deep-950: #04080f;
+  --color-deep-900: #071120;
+  --color-deep-800: #0c1a2c;
+  --color-deep-700: #14283f;
+  --color-deep-600: #1d3a5c;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1100px 600px at 15% -10%, #10365a 0%, transparent 55%),
+    radial-gradient(900px 500px at 110% 10%, #0b2c4a 0%, transparent 50%),
+    #04080f;
+  background-attachment: fixed;
+  color: #e2e8f0;
+  font-family:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Visible focus for every interactive element (§44). */
+:where(button, a, input, select, [tabindex]):focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@layer components {
+  .panel {
+    border-radius: 0.9rem;
+    border: 1px solid rgb(56 189 248 / 0.16);
+    background: rgb(7 17 32 / 0.72);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 10px 40px -24px rgb(0 0 0 / 0.9);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.6rem;
+    border: 1px solid transparent;
+    padding: 0.6rem 1.05rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.1;
+    cursor: pointer;
+    transition:
+      background-color 120ms ease,
+      border-color 120ms ease,
+      transform 120ms ease;
+    /* Comfortable touch target on mobile (§45). */
+    min-height: 44px;
+  }
+
+  .btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+
+  .btn-primary {
+    background: #0ea5e9;
+    color: #04121e;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: #38bdf8;
+  }
+
+  .btn-ghost {
+    background: rgb(148 163 184 / 0.1);
+    border-color: rgb(148 163 184 / 0.28);
+    color: #cbd5e1;
+  }
+
+  .btn-ghost:hover:not(:disabled) {
+    background: rgb(148 163 184 / 0.2);
+  }
+
+  .btn-danger {
+    background: rgb(244 63 94 / 0.16);
+    border-color: rgb(244 63 94 / 0.4);
+    color: #fda4af;
+  }
+
+  .btn-danger:hover:not(:disabled) {
+    background: rgb(244 63 94 / 0.28);
+  }
+
+  .field {
+    width: 100%;
+    border-radius: 0.6rem;
+    border: 1px solid rgb(148 163 184 / 0.3);
+    background: rgb(4 8 15 / 0.7);
+    padding: 0.7rem 0.85rem;
+    color: #e2e8f0;
+    font-size: 1rem;
+    min-height: 44px;
+  }
+
+  .field::placeholder {
+    color: rgb(148 163 184 / 0.6);
+  }
+}
+
+@keyframes splash {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.cell-mark {
+  animation: splash 180ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cell-mark {
+    animation: none;
+  }
+}
